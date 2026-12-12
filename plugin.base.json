@@ -1,0 +1,10 @@
+{
+  "id": "test-summary",
+  "name": "Test summary",
+  "app": "glut",
+  "interface": "0.1.0",
+  "description": "Runs the project's tests through Glut — asked like any command — and hands the model only what failed: each failing test with its file and line, or the errors that stopped the build. cargo, pytest, npm (vitest, jest), go and swift. Its page sets the command per runner, how many failures are shown and the time limit.",
+  "author": "Axiomata Labs",
+  "rights": ["tool", "files", "command", "storage"],
+  "provides": ["tools", "call-tool"]
+}

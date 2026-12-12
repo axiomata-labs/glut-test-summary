@@ -1,0 +1,54 @@
+
+> test
+> vitest run
+
+
+ RUN  v3.2.7 /work/vit
+
+ ❯ src/calc.test.js (3 tests | 2 failed) 4ms
+   ✓ add > adds 0ms
+   × add > adds wrong 3ms
+     → expected 4 to be 5 // Object.is equality
+   × throws 0ms
+     → boom
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calc.test.js > add > adds wrong
+AssertionError: expected 4 to be 5 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 5[39m
+[31m+ 4[39m
+
+ ❯ src/calc.test.js:6:46
+      4| describe('add', () => {
+      5|   it('adds', () => { expect(add(2, 2)).toBe(4); });
+      6|   it('adds wrong', () => { expect(add(2, 2)).toBe(5); });
+       |                                              ^
+      7| });
+      8| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/calc.test.js > throws
+Error: boom
+ ❯ src/calc.test.js:9:28
+      7| });
+      8| 
+      9| it('throws', () => { throw new Error('boom'); });
+       |                            ^
+     10| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  00:56:17
+   Duration  161ms (transform 8ms, setup 0ms, collect 6ms, tests 4ms, environment 0ms, prepare 24ms)
+
+
+[exit code 1]

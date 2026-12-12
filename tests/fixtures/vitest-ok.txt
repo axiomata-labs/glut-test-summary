@@ -1,0 +1,14 @@
+
+> test
+> vitest run
+
+
+ RUN  v3.2.7 /work/vit
+
+ ✓ src/calc.test.js (2 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:45:43
+   Duration  347ms (transform 29ms, setup 0ms, collect 20ms, tests 2ms, environment 0ms, prepare 83ms)
+

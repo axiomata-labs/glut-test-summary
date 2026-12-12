@@ -1,0 +1,41 @@
+
+> test
+> jest
+
+FAIL ./calc.test.js
+  ● add › adds wrong
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 4
+
+      3 | describe('add', () => {
+      4 |   test('adds', () => { expect(add(2, 2)).toBe(4); });
+    > 5 |   test('adds wrong', () => { expect(add(2, 2)).toBe(5); });
+        |                                                ^
+      6 | });
+      7 |
+      8 | test('throws', () => { throw new Error('boom'); });
+
+      at Object.toBe (calc.test.js:5:48)
+
+  ● throws
+
+    boom
+
+      6 | });
+      7 |
+    > 8 | test('throws', () => { throw new Error('boom'); });
+        |                              ^
+      9 |
+
+      at Object.<anonymous> (calc.test.js:8:30)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 1 passed, 3 total
+Snapshots:   0 total
+Time:        0.111 s
+Ran all test suites.
+
+[exit code 1]

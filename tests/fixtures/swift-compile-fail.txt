@@ -1,0 +1,31 @@
+error: SwiftCompile normal arm64 /work/sw/Tests/CalcTests/CalcTests.swift failed with a nonzero exit code. Command line:     cd /work
+    builtin-SwiftPerFileCompile CalcTests.swift
+/work/sw/Tests/CalcTests/CalcTests.swift:10:36: error: use of 'add' refers to instance method rather than global function 'add' in module 'Calc'
+ 8 |
+ 9 | final class CalcXCTests: XCTestCase {
+10 |     func testOk() { XCTAssertEqual(add(1, 2), 3) }
+   |                                    |- error: use of 'add' refers to instance method rather than global function 'add' in module 'Calc'
+   |                                    `- note: use 'Calc.' to reference the global function in module 'Calc'
+11 |     func testBad() { XCTAssertEqual(add(1, 2), 4) }
+12 | }
+
+Calc.add:1:13: note: 'add' declared here
+1 | public func add(_ a: Int, _ b: Int) -> Int
+  |             `- note: 'add' declared here
+
+/work/sw/Tests/CalcTests/CalcTests.swift:11:37: error: use of 'add' refers to instance method rather than global function 'add' in module 'Calc'
+ 9 | final class CalcXCTests: XCTestCase {
+10 |     func testOk() { XCTAssertEqual(add(1, 2), 3) }
+11 |     func testBad() { XCTAssertEqual(add(1, 2), 4) }
+   |                                     |- error: use of 'add' refers to instance method rather than global function 'add' in module 'Calc'
+   |                                     `- note: use 'Calc.' to reference the global function in module 'Calc'
+12 | }
+13 |
+
+Calc.add:1:13: note: 'add' declared here
+1 | public func add(_ a: Int, _ b: Int) -> Int
+  |             `- note: 'add' declared here
+error: Build failed
+error: fatalError
+
+[exit code 1]

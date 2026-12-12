@@ -1,0 +1,31 @@
+
+> test
+> jest
+
+  console.log
+    adding
+
+      at Object.log (calc.test.js:3:30)
+
+FAIL ./calc.test.js
+  ● adds wrong
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 4
+
+      2 |
+      3 | test('adds', () => { console.log('adding'); expect(add(2, 2)).toBe(4); });
+    > 4 | test('adds wrong', () => { expect(add(2, 2)).toBe(5); });
+        |                                              ^
+      5 |
+
+      at Object.toBe (calc.test.js:4:46)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+Snapshots:   0 total
+Time:        0.25 s, estimated 1 s
+Ran all test suites.
+[exit code 1]

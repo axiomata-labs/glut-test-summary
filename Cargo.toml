@@ -1,0 +1,22 @@
+[package]
+name = "test-summary"
+version = "0.1.0"
+edition = "2024"
+description = "A plugin for Glut: runs a project's tests through Glut and hands the model only what failed"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+# Only what talks to Glut needs them, and it builds for WebAssembly alone.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen = { version = "=0.63.0", default-features = false, features = ["macros", "realloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

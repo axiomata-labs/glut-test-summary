@@ -1,0 +1,55 @@
+# A tag `v1.2.0` builds the plugin and publishes a release with its two assets, plugin.json and plugin.wasm — what
+# Glut installs from `owner/repo`. Every push tests the readers and builds it once, so a broken build shows before a
+# tag. The build reads only; the one job that may write runs on a tag, after it, and checks nothing out.
+name: Release
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust with the target wasm32-wasip2
+        run: rustup toolchain install stable --profile minimal --component clippy --target wasm32-wasip2
+      - name: Test
+        run: |
+          cargo test
+          cargo clippy --all-targets -- -D warnings
+          cargo clippy --release --target wasm32-wasip2 -- -D warnings
+      - name: Build
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          case "$GITHUB_REF" in refs/tags/v*) ;; *) VERSION=0.0.0-dev ;; esac
+          scripts/release.sh "$VERSION"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugin
+          path: dist/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plugin
+          path: dist
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" dist/plugin.json dist/plugin.wasm
+          --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
