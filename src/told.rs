@@ -36,7 +36,9 @@ pub fn told(command: &str, output: &str, report: &Report, most: usize, others: &
 /// The answer about `command` where it did not run to its end — refused, out of time, stopped: no counts are read
 /// from such an output (a test may print anything), only its end is shown, Glut's note on why last.
 pub fn unfinished(command: &str, output: &str) -> String {
-    let mut text = format!("`{command}` did not run to its end. The last lines Glut gave back:\n");
+    let mut text = format!(
+        "`{command}` did not finish: Glut refused it, or it was stopped or ran out of time. Glut's last lines:\n"
+    );
     tail(&mut text, output);
     text.trim_end().to_owned()
 }
@@ -223,11 +225,16 @@ mod tests {
         assert_eq!(summary::ended_with("x\n[exit code 101]\n\n"), Some(101));
         let text = unfinished("cargo test", output);
         assert!(
-            text.starts_with("`cargo test` did not run to its end."),
+            text.starts_with("`cargo test` did not finish: Glut refused it,"),
             "{text}"
         );
         assert!(text.ends_with("process group were stopped]"), "{text}");
         assert!(!text.contains("[exit code 0]"), "{text}");
+        let refused = unfinished("cargo test", "not granted: command");
+        assert!(
+            refused.ends_with("Glut's last lines:\nnot granted: command"),
+            "{refused}"
+        );
     }
 
     #[test]
